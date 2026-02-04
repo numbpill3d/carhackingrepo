@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAR HACKING KOMPENDIUM</title>
+    <style>
+        :root {
+            --main-bg: #121212;
+            --sidebar-bg: #1e1e1e;
+            --header-bg: #222222;
+            --primary: #ff0000;
+            --secondary: #8b0000;
+            --accent: #00ff8c;
+            --text: #d3d3d3;
+            --border: #444444;
+            --hover: #333333;
+            --active-tab: #ff0000;
+            --inactive-tab: #8b0000;
+            --link: #ff0000;
+            --link-hover: #00ff8c;
+            --header-text: #ff0000;
+            --category-bg: #222222;
+            --item-bg: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+
+        body {
+            background-color: var(--main-bg);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* HEADER STYLES */
+        header {
+            background-color: var(--header-bg);
+            border-bottom: 2px solid var(--primary);
+            padding: 20px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        header h1 {
+            color: var(--header-text);
+            font-weight: bold;
+            font-size: 2.2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            letter-spacing: 5px;
+        }
+
+        header p {
+            font-size: 1rem;
+            margin-top: 5px;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        /* MAIN CONTENT AREA */
+        .content-container {
+            display: flex;
+            flex: 1;
+        }
+
+        /* SIDEBAR STYLES */
+        .sidebar {
+            width: 250px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--border);
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.3);
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+            text-transform: uppercase;
+            font-weight: bold;
+            color: var(--primary);
+            text-align: center;
+            background-color: #111111;
+        }
+
+        .category-tabs {
+            display: flex;
+            flex-direction: column;
+            margin-top: 10px;
+        }
+
+        .tab {
+            padding: 12px 15px;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border);
+            transition: background-color 0.2s;
+            text-transform: uppercase;
+        }
+
+        .tab:hover {
+            background-color: var(--hover);
+        }
+
+        .tab.active {
+            background-color: var(--active-tab);
+            color: var(--main-bg);
+            font-weight: bold;
+        }
+
+        .sidebar-footer {
+            padding: 15px;
+            border-top: 1px solid var(--border);
+            font-size: 0.8rem;
+            text-align: center;
+            color: var(--text);
+            margin-top: auto;
+        }
+
+        /* MAIN CONTENT STYLES */
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .category-header {
+            color: var(--primary);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid var(--border);
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .category-section {
+            display: none;
+        }
+
+        .category-section.active {
+            display: block;
+        }
+
+        .resource-category {
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+            background-color: var(--category-bg);
+            border-radius: 3px;
+        }
+
+        .resource-category-header {
+            background-color: #111111;
+            padding: 10px 15px;
+            font-weight: bold;
+            color: var(--accent);
+            border-bottom: 1px solid var(--border);
+            text-transform: uppercase;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .resource-list {
+            padding: 10px;
+        }
+
+        .resource-item {
+            margin-bottom: 12px;
+            padding: 10px;
+            background-color: var(--item-bg);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--secondary);
+            transition: transform 0.2s, border-left-color 0.2s;
+        }
+
+        .resource-item:hover {
+            transform: translateX(4px);
+            border-left-color: var(--primary);
+        }
+
+        .resource-item a {
+            color: var(--link);
+            text-decoration: none;
+            display: block;
+            font-weight: bold;
+        }
+
+        .resource-item a:hover {
+            color: var(--link-hover);
+        }
+
+        .resource-item p {
+            font-size: 0.9rem;
+            margin-top: 5px;
+            color: var(--text);
+        }
+
+        /* SEARCH FILTER CONTROLS */
+        .controls {
+            background-color: var(--sidebar-bg);
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-box {
+            display: flex;
+            margin-bottom: 10px;
+        }
+
+        #search-input {
+            flex: 1;
+            padding: 10px;
+            background-color: #111111;
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-family: 'Courier New', monospace;
+        }
+
+        #search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        #search-button {
+            padding: 10px 15px;
+            background-color: var(--primary);
+            border: none;
+            color: var(--main-bg);
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        #search-button:hover {
+            background-color: var(--secondary);
+        }
+
+        .filter-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        .sort-control {
+            display: flex;
+            align-items: center;
+        }
+
+        .sort-control label {
+            margin-right: 10px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        #sort-select {
+            padding: 5px;
+            background-color: #111111;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .platform-filter {
+            display: flex;
+            gap: 10px;
+        }
+
+        .platform-button {
+            padding: 5px 10px;
+            background-color: #111111;
+            border: 1px solid var(--border);
+            color: var(--text);
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            transition: background-color 0.2s;
+        }
+
+        .platform-button.active {
+            background-color: var(--active-tab);
+            color: var(--main-bg);
+        }
+
+        .ascii-icon {
+            margin-right: 5px;
+            font-weight: bold;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .content-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .category-tabs {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .tab {
+                flex: 1 1 auto;
+                text-align: center;
+                padding: 8px;
+                font-size: 0.8rem;
+            }
+
+            .filter-controls {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        /* OLD WINDOWS 98 INSPIRED STYLES */
+        .win98-container {
+            border: 2px solid #c0c0c0;
+            background-color: #000000;
+            box-shadow: 2px 2px 0 #000000, inset 1px 1px 0 #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .win98-titlebar {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 2px 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .win98-titlebar-text {
+            color: #ffffff;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .win98-buttons {
+            display: flex;
+        }
+
+        .win98-button {
+            width: 16px;
+            height: 14px;
+            margin-left: 2px;
+            background-color: #c0c0c0;
+            border: 1px solid #000;
+            box-shadow: 1px 1px 0 #ffffff inset, -1px -1px 0 #707070 inset;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 10px;
+            cursor: pointer;
+        }
+
+        .win98-content {
+            padding: 10px;
+            border-top: 1px solid #000000;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 16px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background-color: #1a1a1a;
+            border: 1px solid var(--border);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background-color: var(--secondary);
+            border: 1px solid #000000;
+        }
+
+        ::-webkit-scrollbar-button {
+            background-color: #222222;
+            border: 1px solid var(--border);
+            height: 16px;
+        }
+
+        /* Glitch effect for headers */
+        .glitch-text {
+            position: relative;
+            animation: glitch 2s infinite;
+        }
+
+        @keyframes glitch {
+            0% { text-shadow: 0.05em 0 0 var(--primary), -0.05em -0.025em 0 var(--accent); }
+            14% { text-shadow: 0.05em 0 0 var(--primary), -0.05em -0.025em 0 var(--accent); }
+            15% { text-shadow: -0.05em -0.025em 0 var(--primary), 0.025em 0.025em 0 var(--accent); }
+            49% { text-shadow: -0.05em -0.025em 0 var(--primary), 0.025em 0.025em 0 var(--accent); }
+            50% { text-shadow: 0.025em 0.05em 0 var(--primary), 0.05em 0 0 var(--accent); }
+            99% { text-shadow: 0.025em 0.05em 0 var(--primary), 0.05em 0 0 var(--accent); }
+            100% { text-shadow: -0.025em 0 0 var(--primary), -0.025em -0.025em 0 var(--accent); }
+        }
+
+        /* Neon flicker effect for accents */
+        .neon-text {
+            animation: flicker 3s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                color: var(--accent);
+                text-shadow: 0 0 5px var(--accent), 0 0 10px var(--accent);
+            }
+            20%, 24%, 55% {
+                color: var(--text);
+                text-shadow: none;
+            }
+        }
+
+        /* Scan line effect */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.1),
+                rgba(0, 0, 0, 0.1) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1 class="glitch-text">CAR HACKING KOMPENDIUM</h1>
+        <p class="neon-text">CONTROLLER AREA NETWORK INFILTRATION SYSTEM</p>
+    </header>
+    
+    <div class="content-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                [SYSTEM CONTROL]
+            </div>
+            
+            <div class="category-tabs">
+                <div class="tab active" data-category="all">// ALL RESOURCES</div>
+                <div class="tab" data-category="tools">// TOOLS & HARDWARE</div>
+                <div class="tab" data-category="tutorials">// TUTORIALS</div>
+                <div class="tab" data-category="projects">// PROJECTS</div>
+                <div class="tab" data-category="forums">// COMMUNITY</div>
+                <div class="tab" data-category="papers">// RESEARCH</div>
+                <div class="tab" data-category="esp32">// ESP32</div>
+                <div class="tab" data-category="arduino">// ARDUINO</div>
+                <div class="tab" data-category="raspberry">// RASPBERRY PI</div>
+            </div>
+            
+            <div class="sidebar-footer">
+                [KOMPENDIUM VERSION 1.0]<br>
+                SYSTEM INITIALIZED
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <div class="win98-container">
+                <div class="win98-titlebar">
+                    <div class="win98-titlebar-text">NETWORK.EXE</div>
+                    <div class="win98-buttons">
+                        <div class="win98-button">_</div>
+                        <div class="win98-button">□</div>
+                        <div class="win98-button">X</div>
+                    </div>
+                </div>
+                <div class="win98-content">
+                    <div class="controls">
+                        <div class="search-box">
+                            <input type="text" id="search-input" placeholder="ENTER SEARCH PARAMETERS...">
+                            <button id="search-button">[EXECUTE]</button>
+                        </div>
+                        <div class="filter-controls">
+                            <div class="sort-control">
+                                <label for="sort-select">SORT BY:</label>
+                                <select id="sort-select">
+                                    <option value="relevance">RELEVANCE</option>
+                                    <option value="alpha">ALPHABETICAL</option>
+                                    <option value="platform">PLATFORM</option>
+                                </select>
+                            </div>
+                            <div class="platform-filter">
+                                <button class="platform-button active" data-platform="all"><span class="ascii-icon">[*]</span> ALL</button>
+                                <button class="platform-button" data-platform="esp32"><span class="ascii-icon">[E]</span> ESP32</button>
+                                <button class="platform-button" data-platform="arduino"><span class="ascii-icon">[A]</span> ARDUINO</button>
+                                <button class="platform-button" data-platform="raspberry"><span class="ascii-icon">[R]</span> RPI</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ALL RESOURCES SECTION -->
+            <section id="all-resources" class="category-section active">
+                <h2 class="category-header">ALL RESOURCES DATABASE</h2>
+                
+                <!-- AWESOME CAN BUS TOOLS -->
+                <div class="resource-category">
+                    <div class="resource-category-header">
+                        <span>[CORE REPOSITORIES]</span>
+                        <span>+</span>
+                    </div>
+                    <div class="resource-list">
+                        <div class="resource-item" data-platform="all">
+                            <a href="https://github.com/iDoka/awesome-canbus" target="_blank">Awesome CAN Bus Tools, Hardware, and Resources</a>
+                            <p>Comprehensive collection of CAN bus tools, hardware components, and educational resources.</p>
+                        </div>
+                        <div class="resource-item" data-platform="all">
+                            <a href="https://github.com/jgamblin/CarHackingTools" target="_blank">Car Hacking Tools</a>
+                            <p>Collection of tools and resources for automotive security testing and research.</p>
+                        </div>
+                        <div class="resource-item" data-platform="all">
+                            <a href="https://github.com/CANBus-Triple/CANBus-Triple" target="_blank">CANBus Triple – The Car Hacking Platform</a>
+                            <p>Open-source hardware platform specifically designed for car hacking and CAN bus analysis.</p>
+                        </div>
+                        <div class="resource-item" data-platform="all">
+                            <a href="https://github.com/souravbaghz/CANghost" target="_blank">CANghost – Automated Script for Hacking into CAN Bus</a>
+                            <p>Automated toolset designed to simplify the process of CAN bus penetration testing.</p>
+                        </div>
+                        <div class="resource-item" data-platform="all">
+                            <a href="https://github.com/jaredthecoder/awesome-vehicle-security" target="_blank">Awesome Vehicle Security</a>
+                            <p>Curated list of resources for learning about vehicle security and car hacking techniques.</p>
+                        </div>
+                        <div class="resource-item" data-platform="all">
+                            <a href="https://github.com/zjlywjh001/CAN_OMEGA" target="_blank">CAN_OMEGA – Ultimate CAN Bus Tool</a>
+                            <p>Comprehensive toolkit for CAN bus analysis and vehicle network security testing.</p>
+                        </div>
+                        <div class="resource-item" data-platform="all">
+                            <a href="https://github.com/shipcod3/canTot" target="_blank">CANtot – Quick and Dirty CAN Bus Hacking Framework</a>
+                            <p>Lightweight framework designed for rapid CAN bus analysis and exploitation.</p>
+                        </div>
+                        <div class="resource-item" data-platform="arduino">
+                            <a href="https://github.com/HackingThings/CAN-Bus-Arduino-Tool" target="_blank">CAN-Bus Arduino Tool</a>
+                            <p>Arduino-based toolkit for interacting with automotive CAN bus systems.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- DIY CAN BUS PROJECTS AND TUTORIALS -->
+                <div class="resource-category">
+                    <div class="resource-category-header">
+                        <span>[DIY CAN BUS PROJECTS]</span>
+                        <span>+</span>
+                    </div>
+                    <div class="resource-list">
+                        <div class="resource-item" data-platform="arduino">
+                            <a href="https://www.instructables.com/Hack-your-vehicle-CAN-BUS-with-Arduino-and-Seeed-C/" target="_blank">Hack Your Vehicle CAN-BUS with Arduino and Seeed CAN-BUS Shield</a>
+                            <p>Step-by-step tutorial for tapping into vehicle CAN bus networks using Arduino hardware.</p>
+                        </div>
+                        <div class="resource-item" data-platform="raspberry esp32 arduino">
+                            <a href="https://www.shaswatraj.com/post/can-bus-communication-raspberrypi-arduino-esp32" target="_blank">CAN Bus Communication with Raspberry Pi, Arduino & ESP32</a>
+                            <p>Comprehensive guide for establishing CAN bus communication across multiple hardware platforms.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ESP32/RASPBERRY PI/ARDUINO CAN BUS BUILDS -->
+                <div class="resource-category">
+                    <div class="resource-category-header">
+                        <span>[HARDWARE IMPLEMENTATIONS]</span>
+                        <span>+</span>
+                    </div>
+                    <div class="resource-list">
+                        <div class="resource-item" data-platform="esp32">
+                            <a href="https://store.mrdiy.ca/p/esp32-can-bus-shield/" target="_blank">ESP32 CAN Bus Shield</a>
+                            <p>Hardware shield for integrating ESP32 microcontrollers with CAN bus networks.</p>
+                        </div>
+                        <div class="resource-item" data-platform="esp32">
+                            <a href="https://www.autosportlabs.com/product/esp32-can-x2-dual-can-bus-automotive-grade-development-board/" target="_blank">ESP32-CAN-X2 Dual CAN Bus Automotive Grade Development Board</a>
+                            <p>Professional-grade dual CAN bus development platform based on ESP32.</p>
+                        </div>
+                        <div class="resource-item" data-platform="arduino">
+                            <a href="https://github.com/autowp/arduino-mcp2515" target="_blank">Arduino MCP2515 CAN Interface Library</a>
+                            <p>Library for integrating MCP2515 CAN controller modules with Arduino platforms.</p>
+                        </div>
+                        <div class="resource-item" data-platform="arduino">
+                            <a href="https://github.com/Seeed-Studio/Seeed_Arduino_CAN" target="_blank">Seeed Arduino CAN-BUS Library</a>
+                            <p>Official library for Seeed Studio CAN bus modules compatible with Arduino.</p>
+                        </div>
+                        <div class="resource-item" data-platform="esp32">
+                            <a href="https://github.com/joeroback/racechrono-canbus" target="_blank">RaceChrono DIY CAN-bus ESP32 Device</a>
+                            <p>ESP32-based project for racing telemetry data collection via CAN bus.</p>
+                        </div>
+                        <div class="resource-item" data-platform="raspberry">
+                            <a href="https://github.com/omarKmekkawy/RaspberryPi_MCP2515_CAN" target="_blank">RaspberryPi MCP2515 CAN Bus</a>
+                            <p>Implementation guide for connecting MCP2515 CAN bus controllers to Raspberry Pi.</p>
+                        </div>
+                        <div class="resource-item" data-platform="esp32">
+                            <a href="https://github.com/miwagner/ESP32-Arduino-CAN" target="_blank">ESP32 Arduino CAN-Bus Library</a>
+                            <p>Library for utilizing the built-in CAN bus controller in ESP32 with Arduino framework.</p>
+                        </div>
+                        <div class="resource-item" data-platform="arduino">
+                            <a href="https://github.com/sandeepmistry/arduino-CAN" target="_blank">Arduino Library for CAN Bus Communication</a>
+                            <p>General-purpose library for CAN bus communication on Arduino platforms.</p>
+                        </div>
+                        <div class="resource-item" data-platform="esp32">
+                            <a href="https://github.com/pierremolinaro/acan-esp32" target="_blank">ESP32 CAN 2.0B Library</a>
+                            <p>Implementation of CAN 2.0B protocol for ESP32 microcontrollers.</p>
+                        </div>
+                        <div class="resource-item" data-platform="raspberry">
+                            <a href="https://github.com/LibreSolar/rpi-can" target="_blank">CAN Bus Interface for Raspberry Pi (Zero W)</a>
+                            <p>Hardware and software implementation for CAN bus on Raspberry Pi Zero W.</p>
+                        </div>
+                        <div class="resource-item" data-platform="esp32">
+                            <a href="https://github.com/tendai98/ESP8266-CAN" target="_blank">CAN Bus Hacking with ESP8266 and MCP2515</a>
+                            <p>Guide for implementing CAN bus functionality with ESP8266 wifi modules.</p>
+                        </div>
+                        <div class="resource-item" data-platform="esp32">
+                            <a href="https://github.com/NewTec-GmbH/esp32-can-iot" target="_blank">ESP32-Based Interface Between CAN-Bus and IoT Environments</a>
+                            <p>Framework for connecting CAN bus systems to IoT networks using ESP32.</p>
+                        </div>
+                        <div class="resource-item" data-platform="raspberry">
+                            <a href="https://github.com/tolgakarakurt/CANBus-MCP2515-Raspi" target="_blank">MCP2515 CANBus Module Installation Guide on RaspberryPi</a>
+                            <p>Step-by-step installation guide for MCP2515 modules on Raspberry Pi.</p>
+                        </div>
+                        <div class="resource-item" data-platform="esp32">
+                            <a href="https://github.com/MotorvateDIY/ESP32_RET_SD" target="_blank">CAN Bus Reverse Engineering Tool Firmware for ESP32</a>
+                            <p>Custom firmware for turning ESP32 into a CAN bus reverse engineering platform.</p>
+                        </div>
+                        <div class="resource-item" data-platform="arduino">
+                            <a href="https://github.com/Longan-Labs/Serial_CAN_Arduino" target="_blank">Longan Labs Serial CAN Bus Module Library</a>
+                            <p>Library for Longan Labs serial CAN bus modules for Arduino.</p>
+                        </div>
+                        <div class="resource-item" data-platform="raspberry">
+                            <a href="https://github.com/tesberry/tesberry" target="_blank">Tesla CAN Bus Utility for Raspberry Pi</a>
+                            <p>Specialized tools for interfacing with Tesla vehicles' CAN bus using Raspberry Pi.</p>
+                        </div>
+                        <div class="resource-item" data-platform="esp32">
+                            <a href="https://github.com/dedalqq/esp32-mcp2515" target="_blank">MCP2515 CAN Interface Library for ESP32/ESP8266</a>
+                            <p>ESP32-specific implementation for MCP2515 CAN controller modules.</p>
+                        </div>
+                        <div class="resource-item" data-platform="arduino">
+                            <a href="https://github.com/latonita/arduino-canbus-monitor" target="_blank">Arduino CAN Bus Monitor</a>
+                            <p>Monitoring and diagnostic tool for CAN bus networks implemented on Arduino.</p>
+                        </div>
+                        <div class="resource-item" data-platform="raspberry">
+                            <a href="https://github.com/tdamdouni/Raspberry-Pi-DIY-Projects/blob/master/_WebArticles/can-bus-data-capture-with-wireshark-on-raspberry-pi.md" target="_blank">CAN-Bus Data Capture with Wireshark on Raspberry Pi</a>
+                            <p>Tutorial for capturing and analyzing CAN bus data with Wireshark on Raspberry Pi.</p>
+                        </div>
+                        <div class="resource-item" data-platform="raspberry">
+                            <a href="https://github.com/JonnoFTW/rpi-can-logger" target="_blank">CAN Bus Logger for Raspberry Pi</a>
+                            <p>Data logging solution for CAN bus networks using Raspberry Pi.</p>
+                        </div>
+                        <div class="resource-item" data-platform="esp32">
+                            <a href="https://github.com/mkaiser/ESP32-CAN" target="_blank">ESP32 CAN Bus PCB for Controlling Devices via ESPHome</a>
+                            <p>PCB design and implementation for ESP32-based CAN bus control with ESPHome.</p>
+                        </div>
+                        <div class="resource-item" data-platform="arduino">
+                            <a href="https://github.com/craigg96/vesc_can_bus_arduino" target="_blank">VESC CAN Bus Protocol for Arduino with MCP2515</a>
+                            <p>Implementation of VESC motor controller protocol over CAN bus for Arduino.</p>
+                        </div>
+                        <div class="resource-item" data-platform="arduino">
+                            <a href="https://github.com/marcellatwin/honda-canbus-project" target="_blank">Honda CAN Bus Project</a>
+                            <p>Project focusing on reverse engineering and interacting with Honda vehicle CAN networks.</p>
+                        </div>
+                        <div class="resource-item" data-platform="raspberry">
+                            <a href="https://github.com/nikkkkhil/raspberry-pi-canbus-and-gps-logger" target="_blank">Raspberry Pi CAN Bus and GPS Logger</a>
+                            <p>Combined CAN bus and GPS data logging system implemented on Raspberry Pi.</p>
+                        </div>
+                        <div class="resource-item" data-platform="raspberry">
+                            <a href="https://github.com/KevinOConnor/can2040" target="_blank">CAN Bus Implementation for RP2040 Micro-controllers</a>
+                            <p>Implementation of CAN bus protocol for Raspberry Pi RP2040 microcontrollers.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- TUTORIALS AND GUIDES -->
+                <div class="resource-category">
+                    <div class="resource-category-header">
+                        <span>[TUTORIALS AND GUIDES]</span>
+                        <span>+</span>
+                    </div>
+                    <div class="resource-list">
+                        <div class="resource-item" data-platform="all">
+                            <a href="https://www.offsec.com/blog/introduction-to-car-hacking-the-can-bus/" target="_blank">Introduction to Car Hacking: The CAN Bus</a>
+                            <p>Foundational guide to understanding CAN bus architecture and security implications.</p>
+                        </div>
+                        <div class="resource-item" data-platform="all">
+                            <a href="https://www.csselectronics.com/pages/can-bus-simple-intro-tutorial" target="_blank">CAN Bus Explained - A Simple Intro</a>
+                            <p>Beginner-friendly introduction to CAN bus technology and protocols.</p>
+                        </div>
+                        <div class="resource-item" data-platform="arduino">
+                            <a href="https://learn.sparkfun.com/tutorials/can-bus-shield-hookup-guide/all" target="_blank">CAN-BUS Shield Hookup Guide</a>
+                            <p>Detailed hardware setup guide for CAN bus shields on Arduino platforms.</p>
+                        </div>
+                        <div class="resource-item" data-platform="all">
+                            <a href="https://medium.com/@yogeshojha/car-hacking-101-practical-guide-to-exploiting-can-bus-using-instrument-cluster-simulator-part-i-cd88d3eb4a53" target="_blank">Car Hacking 101: Practical Guide to Exploiting CAN-Bus</a>
+                            <p>Hands-on approach to CAN bus exploitation using instrument cluster simulators.</p>
+                        </div>
+                        <div class="resource-item" data-platform="raspberry">
+                            <a href="https://www.autopi.io/blog/raspberry-pi-can-bus-explained/" target="_blank">Raspberry Pi CAN Bus Integration: An In-Depth Working Guide</a>
+                            <p>Comprehensive guide for implementing CAN bus interfaces on Raspberry Pi.</p>
+                        </div>
+                        <div class="resource-item" data-platform="all">
+                            <a href="https://www.autopi.io/blog/discover-hidden-functions-in-your-car-with-can-bus/" target="_blank">CAN Sniffer: 5 Steps to Reverse Engineering the CAN Bus</a>
+                            <p>Methodical approach to discovering and understanding hidden vehicle functions via CAN bus.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- PROJECTS AND DEMONSTRATIONS -->
+                <div class="resource-category">
+                    <div class="resource-category-header">
+                        <span>[PROJECTS AND DEMONSTRATIONS]</span>
+                        <span>+</span>
+                    </div>
+                    <div class="resource-list">
+                        <div class="resource-item" data-platform="esp32">
+                            <a href="https://hackaday.com/2023/11/22/esp32-used-as-wireless-can-bus-reader/" target="_blank">ESP32 Used As Wireless CAN Bus Reader</a>
+                            <p>Project demonstrating wireless CAN bus data collection using ESP32.</p>
+                        </div>
+                        <div class="resource-item" data-platform="esp32">
+                            <a href="https://www.cnx-software.com/2023/05/12/rejsacan-esp32-s3-can-bus-board-arduino-car-hacking/" target="_blank">Programming RejsaCAN-ESP32-S3 CAN Bus Board with Arduino</a>
+                            <p>Implementation guide for the specialized RejsaCAN-ESP32-S3 board for automotive applications.</p>
+                        </div>
+                        <div class="resource-item" data-platform="esp32">
+                            <a href="https://circuitdigest.com/news/esp32-c3-based-can-adapter-for-car-hacking-and-general-can-bus-development" target="_blank">ESP32-C3 Based CAN Adapter for Car Hacking</a>
+                            <p>Overview of ESP32-C3 implementation as a CAN bus adapter for automotive systems.</p>
+                        </div>
+                        <div class="resource-item" data-platform="raspberry">
+                            <a href="https://www.instructables.com/Raspberry-Pi-Based-CAN-BUS-Reader/" target="_blank">Raspberry Pi Based CAN-BUS Reader</a>
+                            <p>DIY project guide for building a CAN bus reader with Raspberry Pi.</p>
+                        </div>
+                        <div class="resource-item" data-platform="arduino">
+                            <a href="https://www.instructables.com/CAN-Bus-Sniffing-and-Broadcasting-with-Arduino/" target="_blank">Car to Arduino Communication: CAN Bus Sniffing and Broadcasting</a>
+                            <p>Tutorial for passive CAN bus monitoring and active message injection with Arduino.</p>
+                        </div>
+                        <div class="resource-item" data-platform="all">
+                            <a href="https://www.instructables.com/How-to-Hack-and-Upgrade-Your-Car-Using-CAN-Bus/" target="_blank">How to Hack and Upgrade Your Car Using CAN Bus</a>
+                            <p>Comprehensive guide to vehicle modifications and enhancements via CAN bus.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- COMMUNITY DISCUSSIONS AND FORUMS -->
+                <div class="resource-category">
+                    <div class="resource-category-header">
+                        <span>[COMMUNITY DISCUSSIONS]</span>
+                        <span>+</span>
+                    </div>
+                    <div class="resource-list">
+                        <div class="resource-item" data-platform="esp32">
+                            <a href="https://www.reddit.com/r/esp32/comments/1e3v6nb/esp32_for_can_bus_communication_in_a_car/" target="_blank">ESP32 for CAN Bus Communication in a Car?</a>
+                            <p>Community discussion on implementing ESP32 for automotive CAN bus applications.</p>
+                        </div>
+                        <div class="resource-item" data-platform="raspberry">
+                            <a href="https://www.reddit.com/r/CarHacking/comments/1ddi18k/can_bus_hacking_with_simulatorraspberry_pi/" target="_blank">CAN Bus Hacking with Simulator/Raspberry Pi</a>
+                            <p>Discussion thread on CAN bus simulation and testing with Raspberry Pi.</p>
+                        </div>
+                        <div class="resource-item" data-platform="esp32">
+                            <a href="https://forum.arduino.cc/t/hacking-cars-can-bus-esp32-goes-into-bus-off-mode-due-to-errors/1074516" target="_blank">Hacking Car's CAN Bus: ESP32 Goes into Bus-Off Mode Due to Errors</a>
+                            <p>Technical discussion resolving common ESP32 CAN bus implementation issues.</p>
+                        </div>
+                        <div class="resource-item" data-platform="arduino">
+                            <a href="https://forum.arduino.cc/t/first-project-building-can-bus-w-controls-to-install-new-2015-in-old-1996-car/975432" target="_blank">First Project: Building CAN Bus with Controls to Install New in Old Car</a>
+                            <p>Real-world project discussion on retrofitting modern CAN systems in older vehicles.</p>
+                        </div>
+                        <div class="resource-item" data-platform="all">
+                            <a href="https://www.reddit.com/r/flipperzero/comments/188gm6m/car_hacking_and_reverse_engineering_tool/" target="_blank">Car Hacking and Reverse Engineering Tool</a>
+                            <p>Discussion on using Flipper Zero devices for automotive security testing.</p>
+                        </div>
+                        <div class="resource-item" data-platform="all">
+                            <a href="https://www.reddit.com/r/flipperzero/comments/1d2bul8/learn_car_hacking_with_the_flipperzero_can/" target="_blank">Learn Car Hacking with the FlipperZero | CAN Commander</a>
+                            <p>Community guide for automotive penetration testing with Flipper Zero.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- NEWS ARTICLES -->
+                <div class="resource-category">
+                    <div class="resource-category-header">
+                        <span>[NEWS AND PUBLICATIONS]</span>
+                        <span>+</span>
+                    </div>
+                    <div class="resource-list">
+                        <div class="resource-item" data-platform="all">
+                            <a href="https://www.wired.com/2016/07/clever-tool-shields-car-hacks-watching-internal-clocks" target="_blank">Clever Tool Shields Your Car From Hacks by Watching Its Internal Clocks</a>
+                            <p>Article on innovative defensive measures against automotive CAN bus attacks.</p>
+                        </div>
+                        <div class="resource-item" data-platform="all">
+                            <a href="https://www.wired.com/2015/03/60-gadget-thatll-make-car-hacking-easier-ever" target="_blank">A $60 Gadget That Makes Car Hacking Far Easier</a>
+                            <p>Analysis of low-cost hardware enabling widespread automotive security testing.</p>
+                        </div>
+                        <div class="resource-item" data-platform="all">
+                            <a href="https://www.wired.com/2015/08/hackers-cut-corvettes-brakes-via-common-car-gadget" target="_blank">Hackers Cut a Corvette's Brakes Via a Common Car Gadget</a>
+                            <p>Case study of critical vehicle system compromise via aftermarket CAN devices.</p>
+                        </div>
+                        <div class="resource-item" data-platform="all">
+                            <a href="https://www.schneier.com/blog/archives/2023/04/car-thieves-hacking-the-can-bus.html" target="_blank">Car Thieves Hacking the CAN Bus</a>
+                            <p>Security analysis of criminal exploitation of vehicle CAN bus vulnerabilities.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- RESEARCH PAPERS AND ACADEMIC RESOURCES -->
+                <div class="resource-category">
+                    <div class="resource-category-header">
+                        <span>[RESEARCH DOCUMENTATION]</span>
+                        <span>+</span>
+                    </div>
+                    <div class="resource-list">
+                        <div class="resource-item" data-platform="all">
+                            <a href="https://nostarch.com/download/Car%20Hackers%20Handbook_sample_Chapter5.pdf" target="_blank">Reverse Engineering the CAN Bus</a>
+                            <p>Academic paper on methodologies for CAN bus protocol analysis and reverse engineering.</p>
+                        </div>
+                        <div class="resource-item" data-platform="all">
+                            <a href="https://digitalcommons.kennesaw.edu/cgi/viewcontent.cgi?article=1045&context=jcerp" target="_blank">Car Hacking: Accessing and Exploiting the CAN Bus Protocol</a>
+                            <p>Scholarly research on security vulnerabilities in automotive CAN bus implementations.</p>
+                        </div>
+                        <div class="resource-item" data-platform="all">
+                            <a href="https://www.sae.org/learn/content/c1857/" target="_blank">Introduction to Car Hacking with CANbus</a>
+                            <p>Society of Automotive Engineers technical course on CAN bus security fundamentals.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- TOOLS AND LIBRARIES -->
+                <div class="resource-category">
+                    <div class="resource-category-header">
+                        <span>[SPECIALIZED TOOLS]</span>
+                        <span>+</span>
+                    </div>
+                    <div class="resource-list">
+                        <div class="resource-item" data-platform="esp32">
+                            <a href="https://github.com/MagnusThome/RejsaCAN-ESP32" target="_blank">RejsaCAN-ESP32</a>
+                            <p>Open-source hardware and software project for ESP32-based CAN bus interfaces.</p>
+                        </div>
+                        <div class="resource-item" data-platform="arduino">
+                            <a href="https://learn.sparkfun.com/tutorials/can-bus-shield-hookup-guide/all" target="_blank">CAN-BUS Shield Hookup Guide</a>
+                            <p>Comprehensive hardware connection and software setup guide for CAN bus shields.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- TOOLS SECTION -->
+            <section id="tools" class="category-section">
+                <h2 class="category-header">TOOLS & HARDWARE DATABASE</h2>
+                <!-- Content will be dynamically filtered from all resources -->
+            </section>
+            
+            <!-- TUTORIALS SECTION -->
+            <section id="tutorials" class="category-section">
+                <h2 class="category-header">TUTORIALS DATABASE</h2>
+                <!-- Content will be dynamically filtered from all resources -->
+            </section>
+            
+            <!-- PROJECTS SECTION -->
+            <section id="projects" class="category-section">
+                <h2 class="category-header">PROJECTS DATABASE</h2>
+                <!-- Content will be dynamically filtered from all resources -->
+            </section>
+            
+            <!-- FORUMS SECTION -->
+            <section id="forums" class="category-section">
+                <h2 class="category-header">COMMUNITY DATABASE</h2>
+                <!-- Content will be dynamically filtered from all resources -->
+            </section>
+            
+            <!-- PAPERS SECTION -->
+            <section id="papers" class="category-section">
+                <h2 class="category-header">RESEARCH DATABASE</h2>
+                <!-- Content will be dynamically filtered from all resources -->
+            </section>
+            
+            <!-- ESP32 SECTION -->
+            <section id="esp32" class="category-section">
+                <h2 class="category-header">ESP32 DATABASE</h2>
+                <!-- Content will be dynamically filtered from all resources -->
+            </section>
+            
+            <!-- ARDUINO SECTION -->
+            <section id="arduino" class="category-section">
+                <h2 class="category-header">ARDUINO DATABASE</h2>
+                <!-- Content will be dynamically filtered from all resources -->
+            </section>
+            
+            <!-- RASPBERRY PI SECTION -->
+            <section id="raspberry" class="category-section">
+                <h2 class="category-header">RASPBERRY PI DATABASE</h2>
+                <!-- Content will be dynamically filtered from all resources -->
+            </section>
+        </main>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Variables
+            const tabs = document.querySelectorAll('.tab');
+            const sections = document.querySelectorAll('.category-section');
+            const resourceItems = document.querySelectorAll('.resource-item');
+            const platformButtons = document.querySelectorAll('.platform-button');
+            const searchInput = document.getElementById('search-input');
+            const searchButton = document.getElementById('search-button');
+            const sortSelect = document.getElementById('sort-select');
+            
+            // Category headers (expandable)
+            const categoryHeaders = document.querySelectorAll('.resource-category-header');
+            
+            categoryHeaders.forEach(header => {
+                header.addEventListener('click', function() {
+                    const resourceList = this.nextElementSibling;
+                    const isExpanded = resourceList.style.display !== 'none';
+                    
+                    if (isExpanded) {
+                        resourceList.style.display = 'none';
+                        this.querySelector('span:last-child').textContent = '+';
+                    } else {
+                        resourceList.style.display = 'block';
+                        this.querySelector('span:last-child').textContent = '-';
+                    }
+                });
+            });
+            
+            // Tab switching
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    
+                    // Update active tab
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Hide all sections
+                    sections.forEach(section => section.classList.remove('active'));
+                    
+                    // Show selected section
+                    if (category === 'all') {
+                        document.getElementById('all-resources').classList.add('active');
+                    } else {
+                        document.getElementById(category).classList.add('active');
+                        
+                        // Filter items for this category and clone them to this section
+                        const categorySection = document.getElementById(category);
+                        const categoryContent = categorySection.querySelector('.resource-list');
+                        
+                        if (!categoryContent) {
+                            // Only populate once
+                            const items = Array.from(resourceItems);
+                            let filteredItems = [];
+                            
+                            switch(category) {
+                                case 'tools':
+                                    filteredItems = items.filter(item => 
+                                        item.querySelector('a').textContent.toLowerCase().includes('tool') || 
+                                        item.querySelector('a').textContent.toLowerCase().includes('library') ||
+                                        item.parentElement.parentElement.querySelector('.resource-category-header span:first-child').textContent.includes('CORE') ||
+                                        item.parentElement.parentElement.querySelector('.resource-category-header span:first-child').textContent.includes('SPECIALIZED')
+                                    );
+                                    break;
+                                case 'tutorials':
+                                    filteredItems = items.filter(item => 
+                                        item.parentElement.parentElement.querySelector('.resource-category-header span:first-child').textContent.includes('TUTORIALS') ||
+                                        item.querySelector('a').textContent.toLowerCase().includes('guide') ||
+                                        item.querySelector('a').textContent.toLowerCase().includes('tutorial') ||
+                                        item.querySelector('a').textContent.toLowerCase().includes('explained') ||
+                                        item.querySelector('a').textContent.toLowerCase().includes('introduction')
+                                    );
+                                    break;
+                                case 'projects':
+                                    filteredItems = items.filter(item => 
+                                        item.parentElement.parentElement.querySelector('.resource-category-header span:first-child').textContent.includes('PROJECTS') ||
+                                        item.parentElement.parentElement.querySelector('.resource-category-header span:first-child').textContent.includes('DIY') ||
+                                        item.querySelector('a').textContent.toLowerCase().includes('project')
+                                    );
+                                    break;
+                                case 'forums':
+                                    filteredItems = items.filter(item => 
+                                        item.parentElement.parentElement.querySelector('.resource-category-header span:first-child').textContent.includes('COMMUNITY') ||
+                                        item.querySelector('a').href.includes('reddit.com') ||
+                                        item.querySelector('a').href.includes('forum')
+                                    );
+                                    break;
+                                case 'papers':
+                                    filteredItems = items.filter(item => 
+                                        item.parentElement.parentElement.querySelector('.resource-category-header span:first-child').textContent.includes('RESEARCH') ||
+                                        item.querySelector('a').href.includes('pdf') ||
+                                        item.querySelector('a').textContent.toLowerCase().includes('paper')
+                                    );
+                                    break;
+                                case 'esp32':
+                                    filteredItems = items.filter(item => 
+                                        item.getAttribute('data-platform').includes('esp32')
+                                    );
+                                    break;
+                                case 'arduino':
+                                    filteredItems = items.filter(item => 
+                                        item.getAttribute('data-platform').includes('arduino')
+                                    );
+                                    break;
+                                case 'raspberry':
+                                    filteredItems = items.filter(item => 
+                                        item.getAttribute('data-platform').includes('raspberry')
+                                    );
+                                    break;
+                            }
+                            
+                            if (filteredItems.length > 0) {
+                                const categoryContainer = document.createElement('div');
+                                categoryContainer.className = 'resource-category';
+                                
+                                const categoryHeader = document.createElement('div');
+                                categoryHeader.className = 'resource-category-header';
+                                categoryHeader.innerHTML = `<span>[${category.toUpperCase()} RESOURCES]</span><span>-</span>`;
+                                
+                                const resourceList = document.createElement('div');
+                                resourceList.className = 'resource-list';
+                                
+                                filteredItems.forEach(item => {
+                                    const clonedItem = item.cloneNode(true);
+                                    resourceList.appendChild(clonedItem);
+                                });
+                                
+                                categoryContainer.appendChild(categoryHeader);
+                                categoryContainer.appendChild(resourceList);
+                                categorySection.appendChild(categoryContainer);
+                                
+                                // Add event listener to the newly created header
+                                categoryHeader.addEventListener('click', function() {
+                                    const list = this.nextElementSibling;
+                                    const isExpanded = list.style.display !== 'none';
+                                    
+                                    if (isExpanded) {
+                                        list.style.display = 'none';
+                                        this.querySelector('span:last-child').textContent = '+';
+                                    } else {
+                                        list.style.display = 'block';
+                                        this.querySelector('span:last-child').textContent = '-';
+                                    }
+                                });
+                            } else {
+                                const noResults = document.createElement('p');
+                                noResults.textContent = 'No resources found in this category.';
+                                noResults.style.textAlign = 'center';
+                                noResults.style.padding = '20px';
+                                categorySection.appendChild(noResults);
+                            }
+                        }
+                    }
+                });
+            });
+            
+            // Platform filtering
+            platformButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const platform = this.getAttribute('data-platform');
+                    
+                    // Update active button
+                    platformButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Filter items
+                    resourceItems.forEach(item => {
+                        const itemPlatforms = item.getAttribute('data-platform');
+                        
+                        if (platform === 'all' || itemPlatforms.includes(platform)) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Search functionality
+            function performSearch() {
+                const searchTerm = searchInput.value.toLowerCase();
+                
+                resourceItems.forEach(item => {
+                    const title = item.querySelector('a').textContent.toLowerCase();
+                    const description = item.querySelector('p').textContent.toLowerCase();
+                    const url = item.querySelector('a').href.toLowerCase();
+                    
+                    if (title.includes(searchTerm) || description.includes(searchTerm) || url.includes(searchTerm)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+                
+                // Switch to all resources tab if not already there
+                tabs.forEach(t => t.classList.remove('active'));
+                tabs[0].classList.add('active');
+                
+                sections.forEach(section => section.classList.remove('active'));
+                document.getElementById('all-resources').classList.add('active');
+            }
+            
+            searchButton.addEventListener('click', performSearch);
+            searchInput.addEventListener('keyup', function(event) {
+                if (event.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            // Sorting functionality
+            sortSelect.addEventListener('change', function() {
+                const sortMethod = this.value;
+                const resourceLists = document.querySelectorAll('.resource-list');
+                
+                resourceLists.forEach(list => {
+                    const items = Array.from(list.querySelectorAll('.resource-item'));
+                    
+                    items.sort((a, b) => {
+                        const titleA = a.querySelector('a').textContent;
+                        const titleB = b.querySelector('a').textContent;
+                        
+                        if (sortMethod === 'alpha') {
+                            return titleA.localeCompare(titleB);
+                        } else if (sortMethod === 'platform') {
+                            const platformA = a.getAttribute('data-platform');
+                            const platformB = b.getAttribute('data-platform');
+                            return platformA.localeCompare(platformB);
+                        }
+                        
+                        // Default to relevance (original order)
+                        return 0;
+                    });
+                    
+                    // Clear and re-append sorted items
+                    list.innerHTML = '';
+                    items.forEach(item => list.appendChild(item));
+                });
+            });
+            
+            // Initial setup: expand all categories
+            categoryHeaders.forEach(header => {
+                const resourceList = header.nextElementSibling;
+                resourceList.style.display = 'block';
+                header.querySelector('span:last-child').textContent = '-';
+            });
+        });
+    </script>
+</body>
+</html>
